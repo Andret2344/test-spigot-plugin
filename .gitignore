@@ -1,0 +1,9 @@
+.gradle/
+.idea/
+Test.iml
+build/
+gradle/
+gradlew
+gradlew.bat
+out/
+src/test/
