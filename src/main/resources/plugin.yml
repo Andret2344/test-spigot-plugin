@@ -1,0 +1,11 @@
+name: Test Plugin
+version: '${version}'
+main: eu.andret.plugins.testplugin.TestPlugin
+api-version: 1.18
+authors: [ Andret ]
+description: The test plugin for tutorial
+
+commands:
+  test:
+    usage: /<command>
+    description: My test command
