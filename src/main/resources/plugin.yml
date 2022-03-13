@@ -9,3 +9,10 @@ commands:
   test:
     usage: /<command>
     description: My test command
+
+permissions:
+  test.*:
+    children:
+      test.commands.*:
+        children:
+          test.commands.test: true

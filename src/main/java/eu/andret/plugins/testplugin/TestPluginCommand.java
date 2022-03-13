@@ -19,6 +19,10 @@ public class TestPluginCommand implements CommandExecutor {
             sender.sendMessage("Too few args, usage: /test x y z");
             return true;
         }
+        if (!player.hasPermission("test.commands.test")) {
+            sender.sendMessage("Insufficient permissions");
+            return true;
+        }
         try {
             double x = Double.parseDouble(args[0]);
             double y = Double.parseDouble(args[1]);
