@@ -1,5 +1,6 @@
 package eu.andret.plugins.testplugin;
 
+import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -18,13 +19,17 @@ public class TestPluginCommand implements CommandExecutor {
             sender.sendMessage("Too few args, usage: /test x y z");
             return true;
         }
-        double x = Double.parseDouble(args[0]);
-        double y = Double.parseDouble(args[1]);
-        double z = Double.parseDouble(args[2]);
-        World world = player.getWorld();
-        Location location = new Location(world, x, y, z);
-        player.teleport(location);
-        player.sendMessage("You've been teleported to " + x + ", " + y + ", " + z + "!");
+        try {
+            double x = Double.parseDouble(args[0]);
+            double y = Double.parseDouble(args[1]);
+            double z = Double.parseDouble(args[2]);
+            World world = player.getWorld();
+            Location location = new Location(world, x, y, z);
+            player.teleport(location);
+            player.sendMessage("You've been teleported to " + x + ", " + y + ", " + z + "!");
+        } catch (NumberFormatException exception) {
+            player.sendMessage(ChatColor.RED  + "THis is not a number");
+        }
         return true;
     }
 }
