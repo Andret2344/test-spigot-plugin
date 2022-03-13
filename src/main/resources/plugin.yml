@@ -1,4 +1,4 @@
-name: Test Plugin
+name: TestPlugin
 version: '${version}'
 main: eu.andret.plugins.testplugin.TestPlugin
 api-version: 1.18
