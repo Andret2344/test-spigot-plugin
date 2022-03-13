@@ -1,0 +1,41 @@
+package eu.andret.plugins.testplugin;
+
+import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Monster;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.inventory.ItemStack;
+
+public class TestPluginListener implements Listener {
+    @EventHandler
+    public void entityDeath(EntityDeathEvent event) {
+        final LivingEntity entity = event.getEntity();
+        final Player player = entity.getKiller();
+        if (player == null || !(entity instanceof Monster)) {
+            return;
+        }
+        final EntityType type = entity.getType();
+        switch (type) {
+            case CREEPER -> healPlayer(player, 2);
+            case SKELETON -> healPlayer(player, 3);
+        }
+        entity.getLocation().getBlock().setType(Material.DIAMOND_ORE);
+        player.getInventory().addItem(new ItemStack(Material.EMERALD, 3));
+    }
+
+    private void healPlayer(final Player player, final int hp) {
+        final AttributeInstance attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        if (attribute != null && attribute.getValue() >= player.getHealth() + hp) {
+            player.setHealth(attribute.getValue());
+        } else {
+            player.setHealth(player.getHealth() + hp);
+        }
+        player.sendMessage("You have been healed by " + hp + " hp!");
+    }
+}
