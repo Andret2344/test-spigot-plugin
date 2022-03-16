@@ -18,6 +18,18 @@ public class StatPlayer {
         this.player = player;
     }
 
+    StatPlayer(final Player player, final int kills, final int deaths,  final int enchants, final int crafted,
+               final int placed, final int broken, final int destroyed) {
+        this(player);
+        this.kills = kills;
+        this.deaths = deaths;
+        this.enchants = enchants;
+        this.crafted = crafted;
+        this.placed = placed;
+        this.broken = broken;
+        this.destroyed = destroyed;
+    }
+
     public int getKills() {
         return kills;
     }

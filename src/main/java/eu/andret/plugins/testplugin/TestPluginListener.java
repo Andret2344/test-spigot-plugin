@@ -46,10 +46,10 @@ public class TestPluginListener implements Listener {
         final LivingEntity entity = event.getEntity();
         final Player killer = entity.getKiller();
         if (entity instanceof final Player player) {
-            testPlugin.addDeath(player.getUniqueId());
+            testPlugin.getPlayerManager().getStatPlayer(player).addDeath();
         }
         if (killer != null) {
-            testPlugin.addKill(killer.getUniqueId());
+            testPlugin.getPlayerManager().getStatPlayer(killer).addKill();
         }
     }
 
