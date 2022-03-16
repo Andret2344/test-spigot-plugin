@@ -42,6 +42,18 @@ public class TestPluginListener implements Listener {
     }
 
     @EventHandler
+    public void kill(final EntityDeathEvent event) {
+        final LivingEntity entity = event.getEntity();
+        final Player killer = entity.getKiller();
+        if (entity instanceof final Player player) {
+            testPlugin.addDeath(player.getUniqueId());
+        }
+        if (killer != null) {
+            testPlugin.addKill(killer.getUniqueId());
+        }
+    }
+
+    @EventHandler
     public void attack(EntityDamageByEntityEvent event) {
         final Entity victim = event.getEntity();
         final Entity entity = event.getDamager();

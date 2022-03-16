@@ -1,0 +1,5 @@
+chestplate:
+  name: '&5Healing diamond chestplate'
+  lore:
+    - Makes heal
+    - from damage!
