@@ -34,6 +34,7 @@ public final class TestPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         getCommand("test").setExecutor(new TestPluginCommand());
+        getCommand("test").setTabCompleter(new TestPluginTabCompleter());
         getServer().getPluginManager().registerEvents(new TestPluginListener(this), this);
         final ItemStack itemStack = createItemStack();
         getServer().addRecipe(createRecipe(itemStack));
