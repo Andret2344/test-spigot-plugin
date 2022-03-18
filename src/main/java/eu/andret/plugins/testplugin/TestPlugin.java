@@ -38,6 +38,12 @@ public final class TestPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new TestPluginListener(this), this);
         final ItemStack itemStack = createItemStack();
         getServer().addRecipe(createRecipe(itemStack));
+        load();
+    }
+
+    @Override
+    public void onDisable() {
+        save();
     }
 
     private ShapedRecipe createRecipe(final ItemStack itemStack) {
