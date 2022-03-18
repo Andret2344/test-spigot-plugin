@@ -22,13 +22,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public final class TestPlugin extends JavaPlugin {
     private final NamespacedKey specialArmorKey = new NamespacedKey(this, "special-armor");
     private final Path statsFile = Paths.get(getDataFolder().toString(), "stats.json");
     private final PlayerManager playerManager = new PlayerManager();
+    private final Map<Player, Integer> schedulers = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -135,5 +138,14 @@ public final class TestPlugin extends JavaPlugin {
 
     public PlayerManager getPlayerManager() {
         return playerManager;
+    }
+
+    public void insertScheduler(final Player player, final int id) {
+        schedulers.put(player, id);
+    }
+
+    public void removeScheduler(final Player player) {
+        getServer().getScheduler().cancelTask(schedulers.get(player));
+        schedulers.remove(player);
     }
 }

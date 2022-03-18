@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.player.PlayerEggThrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -77,6 +78,22 @@ public class TestPluginListener implements Listener {
         event.setCancelled(true);
         final double damage = event.getDamage() / 2;
         healPlayer(player, (int) damage);
+    }
+
+    @EventHandler
+    public void event(final PlayerEggThrowEvent event) {
+        testPlugin.getServer().getScheduler().scheduleSyncDelayedTask(testPlugin, new CurseTask(testPlugin, event.getPlayer()), 60);
+    }
+
+    @EventHandler
+    public void killChicken(final EntityDeathEvent event) {
+        final LivingEntity entity = event.getEntity();
+        final Player killer = entity.getKiller();
+        if (entity.getType().equals(EntityType.CHICKEN) && killer != null) {
+            final int id = testPlugin.getServer().getScheduler().scheduleSyncRepeatingTask(testPlugin,
+                    new CurseTask(testPlugin, killer), 40, 20);
+            testPlugin.insertScheduler(killer, id);
+        }
     }
 
     private void healPlayer(final Player player, final int hp) {
