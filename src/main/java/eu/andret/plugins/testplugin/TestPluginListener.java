@@ -77,7 +77,12 @@ public class TestPluginListener implements Listener {
         }
         event.setCancelled(true);
         final double damage = event.getDamage() / 2;
-        healPlayer(player, (int) damage);
+        testPlugin.getServer().getPluginManager().callEvent(new HealingChestplateActivatedEvent(player, (int) damage));
+    }
+
+    @EventHandler
+    public void heal(final HealingChestplateActivatedEvent event) {
+        healPlayer(event.getPlayer(), event.getHealAmount());
     }
 
     @EventHandler
